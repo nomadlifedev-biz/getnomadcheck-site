@@ -1,109 +1,246 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nomad Check</title>
-<meta name="description" content="Nomad Check is an Android app for keeping your stay dates in view, reviewing entry information, and seeing how your work hours fit your next destination.">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<header class="site">
-  <div class="wrap header-row">
-    <a class="wordmark" href="/"><img class="wordmark-mark" src="images/logo-80.png" srcset="images/logo-80.png 2x, images/logo-120.png 3x" width="40" height="40" alt=""><span>Nomad Check</span></a>
-    <nav class="site-nav" aria-label="On this page">
-      <a href="#stay">Stay</a>
-      <a href="#plan">Plan</a>
-      <a href="#time-zones">Time zones</a>
-    </nav>
-    <a class="button button-header" href="#how-it-works">See how it works</a>
-  </div>
-</header>
-
-<main>
-
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-row">
-      <div class="hero-copy">
-        <h1 id="hero-title">Know what to check before your next move.</h1>
-        <p class="hero-lede">Keep track of your stays, review entry information, and see how your work hours fit your next destination.</p>
-      </div>
-      <figure class="art art-hero">
-        <img src="images/hero.webp" width="445" height="415" decoding="async" alt="Pencil and watercolour sketch of a woman at a small round table, pen resting on an open notebook, a closed laptop beside her.">
-      </figure>
-    </div>
-  </section>
-
-  <div id="how-it-works" class="scenarios">
-
-    <section id="stay" class="scenario scenario-art-left" aria-labelledby="stay-title">
-      <div class="wrap"><div class="scenario-row">
-        <div class="scenario-copy">
-          <h2 id="stay-title">Keep your stay dates in view.</h2>
-          <div class="scenario-text">
-            <p>See your planned departure and review your Schengen stay calculation based on the trips you've recorded.</p>
-            <p>Your past, current and upcoming stays sit together on one timeline.</p>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home | Nomad Check</title><link rel="stylesheet" href="/shell.css"><link rel="stylesheet" href="/home.css"><body><a class="skip" href="#main">Skip to content</a><header class="mast"><div class="frame"><a class="brandmark" href="/"><img src="/images/logo-80.png" width="34" height="34" alt="">Nomad Check</a><nav aria-label="Main navigation"><a class="current" href="/">Product</a><a class="" href="/legal/">Legal</a><a class="" href="/legal/support">Support</a></nav></div></header><main class="page-home" id="main"><section class="cover"><div class="frame covergrid"><div><h1>How long can<br>you <em>stay?</em></h1><p class="deck">Keep track of your stays, check entry information and see where your workday lands.</p><a class="primary" href="#sample-trips">Try a sample trip</a></div><figure class="heroart"><img src="/images/hero.webp" width="445" height="415" alt="A traveler planning her trip with a notebook and laptop."></figure></div></section><section id="how-it-works" class="frame tools"><h2>Plan your next move.</h2><div class="tiles"><a class="tile stay" href="#stay"><img src="/images/stay.webp" alt=""><span>Stay</span></a><a class="tile plan" href="#plan"><img src="/images/plan.webp" alt=""><span>Plan</span></a><a class="tile time-zones" href="#time-zones"><img src="/images/time-zones.webp" alt=""><span>Time zones</span></a></div></section><section class="sampleband"><div class="frame samplegrid"><div><h2>Check a trip<br>before you go.</h2><p>Explore a 60-day sample stay in Spain or Japan with a US passport.</p></div><div id="sample-trips" class="sample card" tabindex="-1">
+            <div class="card-header">
+              <h2>Before you go</h2>
+              <span class="sample-label">Sample trip</span>
+            </div>
+            <fieldset class="switcher">
+              <legend>Choose a destination</legend>
+              <input type="radio" name="trip" id="pick-es" checked>
+              <label for="pick-es">Spain</label>
+              <input type="radio" name="trip" id="pick-jp">
+              <label for="pick-jp">Japan</label>
+              <section class="route-panel panel-es" aria-labelledby="route-es">
+                <h3 id="route-es">Spain <span class="route-type">/ Remote work</span>
+                </h3>
+                <p class="metric">90 <span>days in any 180</span>
+                </p>
+                <p class="metric-caption">Schengen short-stay limit · US ordinary passport</p>
+                <dl class="facts">
+                  <div>
+                    <dt>Planned stay</dt>
+                    <dd>60 days</dd>
+                  </div>
+                  <div>
+                    <dt>Visitor visa</dt>
+                    <dd>
+                      <span class="pill confirmed">Exempt for tourism</span>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Work permission</dt>
+                    <dd>
+                      <span class="pill advisory">Check your status</span>
+                    </dd>
+                  </div>
+                </dl>
+                <details>
+                  <summary>See the rules</summary>
+                  <div class="details-body">
+                    <p>US ordinary passport holders can visit visa-free for short tourism stays.</p>
+                    <a class="source" href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230">EU visa-exemption list (Regulation 2018/1806, Annex II)<span aria-hidden="true"> ↗</span>
+                    </a>
+                    <p>Count all qualifying Schengen stays in the rolling window. Your dates and previous stays determine how much time is available.</p>
+                    <a class="source" href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en">EU short-stay calculator<span aria-hidden="true"> ↗</span>
+                    </a>
+                    <p>Spain has a separate route for international teleworkers. Review the conditions for your work and immigration status.</p>
+                    <a class="source" href="https://www.inclusion.gob.es/es/web/unidadgrandesempresas/teletrabajadores">Spain’s telework guidance (Spanish)<span aria-hidden="true"> ↗</span>
+                    </a>
+                    <p class="metadata">Source checked <time datetime="2026-11-26">26 Nov 2026</time>
+                    </p>
+                  </div>
+                </details>
+              </section>
+              <section class="route-panel panel-jp" aria-labelledby="route-jp">
+                <h3 id="route-jp">Japan <span class="route-type">/ Remote work</span>
+                </h3>
+                <p class="metric">90 <span>days</span>
+                </p>
+                <p class="metric-caption">Usual short-visit period · US ordinary passport</p>
+                <dl class="facts">
+                  <div>
+                    <dt>Planned stay</dt>
+                    <dd>60 days</dd>
+                  </div>
+                  <div>
+                    <dt>Visitor visa</dt>
+                    <dd>
+                      <span class="pill confirmed">Exempt for tourism</span>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Work permission</dt>
+                    <dd>
+                      <span class="pill advisory">Check your status</span>
+                    </dd>
+                  </div>
+                </dl>
+                <details>
+                  <summary>See the rules</summary>
+                  <div class="details-body">
+                    <p>Japan lists the United States under its short-visit visa exemption. Check the period granted on landing.</p>
+                    <a class="source" href="https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html">Japan’s short-stay exemptions<span aria-hidden="true"> ↗</span>
+                    </a>
+                    <p>For remote work, review the Designated Activities route and its eligibility conditions.</p>
+                    <a class="source" href="https://www.mofa.go.jp/ca/fna/pagewe_000001_00046.html">Japan’s digital nomad guidance<span aria-hidden="true"> ↗</span>
+                    </a>
+                    <p class="metadata">Source checked <time datetime="2026-11-26">26 Nov 2026</time>
+                    </p>
+                  </div>
+                </details>
+              </section>
+            </fieldset>
+          </div></div></section><section id="stay" class="feature " aria-labelledby="stay-title">
+          <div class="wrap">
+            <div class="feature-row">
+              <div class="feature-copy">
+                <h2 id="stay-title">Count every Schengen stay.</h2>
+                <p>See how a new trip changes your total across the Schengen area. Earlier visits count, even when they were in another member country.</p>
+                <figure class="art art-stay">
+                  <img src="/images/stay.webp" width="409" height="243" loading="lazy" decoding="async" alt="">
+                </figure>
+              </div>
+              <div class="card feature-card">
+                <div class="card-header">
+                  <h3>Schengen stay</h3>
+                  <span class="sample-label">Sample timeline</span>
+                </div>
+                <p class="metric">72 <span>/ 90 days</span>
+                </p>
+                <p class="metric-caption">Projected use on 29 Jan 2027</p>
+                <div class="meter" aria-hidden="true">
+                  <i></i>
+                  <b></b>
+                </div>
+                <dl class="facts">
+                  <div>
+                    <dt>Recorded · 1–12 Nov 2026</dt>
+                    <dd>12 days</dd>
+                  </div>
+                  <div>
+                    <dt>Planned · 1 Dec 2026 – 29 Jan 2027</dt>
+                    <dd>60 days</dd>
+                  </div>
+                </dl>
+                <details>
+                  <summary>How the days add up</summary>
+                  <div class="details-body">
+                    <p>Both visits fall inside the 180-day window ending 29 Jan. This sample counts arrival and departure days and assumes no other qualifying stays. Recheck each day as the window moves.</p>
+                    <a class="source" href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en">European Commission calculator<span aria-hidden="true"> ↗</span>
+                    </a>
+                    <p class="metadata">Source checked <time datetime="2026-11-26">26 Nov 2026</time>
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </section><section id="plan" class="feature reverse" aria-labelledby="plan-title">
+          <div class="wrap">
+            <div class="feature-row">
+              <div class="feature-copy">
+                <h2 id="plan-title">Check your passport against your dates.</h2>
+                <p>A passport can cover the whole trip and still expire too soon for entry. Compare the date on the document with the rule for your destination.</p>
+                <figure class="art art-plan">
+                  <img src="/images/plan.webp" width="416" height="258" loading="lazy" decoding="async" alt="">
+                </figure>
+              </div>
+              <div class="card feature-card">
+                <div class="card-header">
+                  <h3>Passport check</h3>
+                  <span class="sample-label">Sample trip</span>
+                </div>
+                <p class="card-sub">US passport · Spain · short visit</p>
+                <p class="status-title">Renew before this trip</p>
+                <span class="pill action">Expiry falls short</span>
+                <dl class="facts">
+                  <div>
+                    <dt>Planned Schengen departure</dt>
+                    <dd>29 Jan 2027</dd>
+                  </div>
+                  <div>
+                    <dt>Passport expires</dt>
+                    <dd>15 Mar 2027</dd>
+                  </div>
+                  <div>
+                    <dt>Validity needed through</dt>
+                    <dd>29 Apr 2027</dd>
+                  </div>
+                </dl>
+                <details>
+                  <summary>Required passport validity</summary>
+                  <div class="details-body">
+                    <p>For this ordinary short visit, allow three months of passport validity after your planned Schengen departure. Also check that the passport was issued within the previous ten years on entry.</p>
+                    <a class="source" href="https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm">Your Europe passport rules<span aria-hidden="true"> ↗</span>
+                    </a>
+                    <p class="metadata">Source checked <time datetime="2026-11-26">26 Nov 2026</time>
+                    </p>
+                  </div>
+                </details>
+                <details>
+                  <summary>Planning reminder</summary>
+                  <div class="details-body">
+                    <p>Check renewal appointments before booking a non-refundable ticket.</p>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </section><section id="time-zones" class="feature " aria-labelledby="time-zones-title">
+          <div class="wrap">
+            <div class="feature-row">
+              <div class="feature-copy">
+                <h2 id="time-zones-title">Find the hours you share.</h2>
+                <p>Put both workdays on one clock. See which meetings fit before you commit to a destination.</p>
+                <figure class="art art-time-zones">
+                  <img src="/images/time-zones.webp" width="353" height="229" loading="lazy" decoding="async" alt="">
+                </figure>
+              </div>
+              <div class="card feature-card">
+                <div class="card-header">
+                  <h3>Work hours</h3>
+                  <span class="sample-label">1 Dec 2026</span>
+                </div>
+                <p class="metric">2 <span>hours together</span>
+                </p>
+                <p class="metric-caption">15:00–17:00 Madrid · 09:00–11:00 New York</p>
+                <div class="hours">
+                  <div class="track-label">
+                    <span>Madrid workday</span>
+                    <span>09:00–17:00</span>
+                  </div>
+                  <div class="track madrid" aria-hidden="true">
+                    <i></i>
+                    <b></b>
+                  </div>
+                  <div class="track-label">
+                    <span>New York team</span>
+                    <span>15:00–23:00</span>
+                  </div>
+                  <div class="track new-york" aria-hidden="true">
+                    <i></i>
+                    <b></b>
+                  </div>
+                  <div class="axis" aria-hidden="true">
+                    <span>00</span>
+                    <span>06</span>
+                    <span>12</span>
+                    <span>18</span>
+                    <span>24</span>
+                  </div>
+                </div>
+                <p class="metadata">Both bars use Madrid time. Each team works 09:00–17:00 locally.</p>
+              </div>
+            </div>
+          </div>
+        </section><section class="trust" id="about-the-data" aria-labelledby="trust-title">
+        <div class="wrap">
+          <div class="trust-inner">
+            <h2 id="trust-title">Where the rules come from</h2>
+            <p>Open a rule to see the issuing authority and the date its guidance was checked. The trip dates and totals on this page are examples.</p>
+            <p class="trust-links">
+              <a href="/legal/sources">Information sources and review method</a>
+              <a href="/legal/disclaimer">Legal information disclaimer</a>
+            </p>
           </div>
         </div>
-        <figure class="art art-stay">
-          <img src="images/stay.webp" width="409" height="243" loading="lazy" decoding="async" alt="Sketch of an open journal with a calendar grid, a dotted line joining two marked days.">
-        </figure>
-      </div></div>
-    </section>
-
-    <section id="plan" class="scenario" aria-labelledby="plan-title">
-      <div class="wrap"><div class="scenario-row">
-        <div class="scenario-copy">
-          <h2 id="plan-title">Plan your next destination.</h2>
-          <div class="scenario-text">
-            <p>Add where you're heading next to see the entry route, the stay rules that apply there, and how your planned dates fit.</p>
-            <p>Passport reminders help you catch an expiring passport before you go.</p>
-          </div>
-        </div>
-        <figure class="art art-plan">
-          <img src="images/plan.webp" width="416" height="258" loading="lazy" decoding="async" alt="Sketch of a green passport lying on a folded map, a dotted route marked across it.">
-        </figure>
-      </div></div>
-    </section>
-
-    <section id="time-zones" class="scenario scenario-art-left" aria-labelledby="time-zones-title">
-      <div class="wrap"><div class="scenario-row">
-        <div class="scenario-copy">
-          <h2 id="time-zones-title">See where your workday lands.</h2>
-          <div class="scenario-text">
-            <p>Compare your usual work and sleep hours with local time at your next destination.</p>
-          </div>
-        </div>
-        <figure class="art art-time-zones">
-          <img src="images/time-zones.webp" width="353" height="229" loading="lazy" decoding="async" alt="Sketch of an open laptop under a dashed arc running from a sun to a crescent moon.">
-        </figure>
-      </div></div>
-    </section>
-
-  </div>
-
-  <section id="about-the-data" class="trust" aria-labelledby="trust-title">
-    <div class="wrap"><div class="trust-inner">
-      <h2 id="trust-title">Built around your recorded trips.</h2>
-      <p>Calculations depend on the information you add. Review the relevant official guidance before making travel decisions.</p>
-      <p class="trust-links"><a href="/legal/sources">Information sources and review method</a> <a href="/legal/disclaimer">Legal information disclaimer</a></p>
-    </div></div>
-  </section>
-
-</main>
-
-<footer class="site">
-  <div class="wrap">
-    <nav aria-label="Legal and support">
-      <a href="/legal/privacy">Privacy</a>
-      <a href="/legal/terms">Terms</a>
-      <a href="/legal/account-deletion">Delete my data</a>
-      <a href="/legal/support">Support</a>
-      <a href="/legal/">Legal</a>
-    </nav>
-  </div>
-</footer>
-
-</body>
-</html>
+      </section></main><footer class="base"><div class="frame"><a class="brandmark" href="/"><img src="/images/logo-80.png" width="34" height="34" alt="">Nomad Check</a><nav aria-label="Legal and support"><a class="" href="/legal/privacy">Privacy</a><a class="" href="/legal/terms">Terms</a><a class="" href="/legal/account-deletion">Delete my data</a><a class="" href="/legal/support">Support</a><a class="" href="/legal/">Legal</a></nav></div></footer></body></html>

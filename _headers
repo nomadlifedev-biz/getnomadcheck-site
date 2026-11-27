@@ -1,5 +1,9 @@
-# WEB-1c — the homepage stylesheet is revalidated on every load (unchanged →
-# 304), so a browser can never pair a new index.html with a cached old
-# style.css (the WEB-1b mismatch). Exact path: no other file is affected.
-/style.css
+# WEB-3 — every stylesheet is revalidated on every load (unchanged → 304), so
+# a browser can never pair new HTML with a cached old stylesheet (the WEB-1b
+# mismatch). Extend this list whenever a CSS file is added.
+/shell.css
+  Cache-Control: no-cache
+/home.css
+  Cache-Control: no-cache
+/legal.css
   Cache-Control: no-cache
