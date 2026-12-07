@@ -18,23 +18,27 @@
     });
   });
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Auto-rotation: 7 s per view, only while visible; any interaction stops it for good.
-  var bar=document.getElementById('tour-bar'),list=bar.querySelector('[role=tablist]'),btn=document.getElementById('rotation'),feat=document.getElementById('features');
-  var timer=null,inView=false,playing=!reduce,stopped=false;
+  // Auto-rotation (WEB-6c): 7 s per view from page load while the document is visible.
+  // The pointer over the tabs or panels pauses it until it leaves; a tab click, any key on a
+  // tab, or focus entering the section (except on the control) stops it until Play is pressed.
+  var bar=document.getElementById('tour-bar'),list=bar.querySelector('[role=tablist]'),btn=document.getElementById('rotation'),feat=document.getElementById('features'),panels=feat.querySelector('.panels');
+  var timer=null,overList=false,overPanels=false,playing=!reduce,stopped=false;
   function restartBar(){list.classList.remove('cycling');void list.offsetWidth;if(timer)list.classList.add('cycling');}
   function tick(){var i=tabs.findIndex(function(x){return x.getAttribute('aria-selected')==='true'});select(tabs[(i+1)%tabs.length],false);restartBar();}
-  function run(){clearInterval(timer);timer=null;if(playing&&inView&&!document.hidden){timer=setInterval(tick,7000);}restartBar();}
+  function run(){clearInterval(timer);timer=null;if(playing&&!overList&&!overPanels&&!document.hidden){timer=setInterval(tick,7000);}restartBar();}
   function setPlaying(p){playing=p;btn.setAttribute('aria-label',p?'Pause automatic rotation':'Play automatic rotation');btn.querySelector('.i-pause').style.display=p?'':'none';btn.querySelector('.i-play').style.display=p?'none':'';run();}
   function userStop(){if(!stopped&&playing){stopped=true;setPlaying(false);}}
-  if(!reduce&&'IntersectionObserver' in window){
+  if(!reduce){
     btn.hidden=false;
-    new IntersectionObserver(function(es){inView=es[0].isIntersecting;run();},{threshold:.35}).observe(feat);
     document.addEventListener('visibilitychange',run);
     btn.addEventListener('click',function(){stopped=true;setPlaying(!playing);});
     tabs.forEach(function(t){t.addEventListener('click',userStop);t.addEventListener('keydown',userStop);});
-    feat.querySelector('.panels').addEventListener('pointerenter',userStop);
-    list.addEventListener('pointerenter',userStop);
+    list.addEventListener('pointerenter',function(){overList=true;run();});
+    list.addEventListener('pointerleave',function(){overList=false;run();});
+    panels.addEventListener('pointerenter',function(){overPanels=true;run();});
+    panels.addEventListener('pointerleave',function(){overPanels=false;run();});
     feat.addEventListener('focusin',function(e){if(e.target!==btn)userStop();});
+    run();
   }
   if(!reduce&&'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pending');io.unobserve(e.target);}})},{rootMargin:'0px 0px -10% 0px'});

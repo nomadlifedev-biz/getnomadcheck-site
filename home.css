@@ -270,3 +270,12 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .art-caption{padding:4px 10px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);color:var(--ink-2)}
 /* N1: the Stay day counts stay on one line beside the two-line app-format dates. */
 #panel-stay .row strong{white-space:nowrap}
+
+/* WEB-6c (Scott 2026-12-07): the hero float chips float again (overrides the spec's
+   "chips are static"). Transform only; the second chip starts 1.5 s later so the two are
+   out of phase. Under reduced motion they stay at rest. */
+@media(prefers-reduced-motion:no-preference){
+  .float{animation:float-y 5s ease-in-out infinite alternate}
+  .float-b{animation-delay:1.5s}
+}
+@keyframes float-y{from{transform:translateY(0)}to{transform:translateY(-6px)}}
