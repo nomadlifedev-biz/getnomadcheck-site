@@ -47,3 +47,11 @@
     });
   }
 })();
+
+// WEB-HOME-2 additions
+(function(){ // phones follow the mouse a little (approved 2026-12-19); mouse only, off under reduced motion
+ if(!matchMedia('(hover: hover) and (pointer: fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ [].forEach.call(document.querySelectorAll('.panel'),function(p){var c=p.querySelector('.showcase');p.addEventListener('pointermove',function(e){var q=c.getBoundingClientRect(),x=Math.max(-1,Math.min(1,(e.clientX-q.left-q.width/2)/(q.width/2)));c.classList.add('tracking');c.style.setProperty('--ry',(x*9).toFixed(1)+'deg')});p.addEventListener('pointerleave',function(){c.classList.remove('tracking');c.style.removeProperty('--ry')})});
+ var h=document.querySelector('.hero'),t=h.querySelector('.stage');h.addEventListener('pointermove',function(e){var q=t.getBoundingClientRect(),x=Math.max(-1,Math.min(1,(e.clientX-q.left-q.width/2)/q.width)),y=Math.max(-1,Math.min(1,(e.clientY-q.top-q.height/2)/q.height));t.classList.add('tracking');t.style.setProperty('--hry',(-12+x*14).toFixed(1)+'deg');t.style.setProperty('--hrx',(5-y*8).toFixed(1)+'deg')});h.addEventListener('pointerleave',function(){t.classList.remove('tracking');t.style.removeProperty('--hry');t.style.removeProperty('--hrx')});
+})();
+(function(){var m=document.querySelector('.menubtn'),n=document.getElementById('mainlinks');function s(o){m.setAttribute('aria-expanded',String(o))}m.addEventListener('click',function(){s(m.getAttribute('aria-expanded')!=='true')});n.addEventListener('click',function(e){if(e.target.closest('a'))s(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.getAttribute('aria-expanded')==='true'){s(false);m.focus()}});})();
