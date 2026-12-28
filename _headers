@@ -8,6 +8,8 @@
 /legal.css
   Cache-Control: no-cache
 
-# WEB-NOINDEX-1: site-wide noindex until V1 launch. REMOVE this rule (comment + 2 lines below) at V1 launch.
-/*
+# WEB-NOINDEX-2: getnomadcheck.com is indexable. Keep the pages.dev copies out of search.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
