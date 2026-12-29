@@ -272,3 +272,17 @@ html:not(.js) .tour-bar{display:none}html:not(.js) .panels{gap:20px}html:not(.js
 @media(max-width:860px){.qr{display:none}.closing{flex-direction:column;align-items:flex-start}}
 @media(max-width:860px){.float-a{top:1%}}
 @media(min-width:861px) and (max-width:1200px){.float-a{display:none}}
+/* v6: motion that shows without a mouse. transform only, off under reduced motion, paused off screen */
+@media(prefers-reduced-motion:no-preference){
+ @keyframes enter{from{translate:0 56px;rotate:y -34deg}}
+ @keyframes rise{from{translate:0 90px;rotate:y -30deg}}
+ @keyframes sway{0%,100%{rotate:y 0deg}25%{rotate:y 11deg}75%{rotate:y -11deg}}
+ @keyframes glide{from{translate:0 0;rotate:0deg}to{translate:-18px 14px;rotate:-7deg}}
+ @keyframes bob{from{transform:translateZ(var(--z))}to{transform:translateZ(var(--z)) translateY(calc(-1*var(--bob)))}}
+ .rig{animation:enter 1200ms var(--ease) backwards,sway 8s 1200ms ease-in-out infinite}
+ .panel:not([inert]) .showcase .phone{animation:rise 900ms var(--ease) backwards,sway 8s 900ms ease-in-out infinite}
+ .float{--bob:12px;animation:bob 2.8s 900ms ease-in-out infinite alternate}
+ .swallow{animation:glide 4.5s ease-in-out infinite alternate}
+ .stage.tracking .rig,.showcase.tracking .phone,.off .rig,.off .phone,.off .float,.off .swallow{animation-play-state:paused!important}
+}
+@media(max-width:860px){.float{--bob:-5px}.float-a{top:2%}}
