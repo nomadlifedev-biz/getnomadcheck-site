@@ -8,7 +8,7 @@
 /legal.css
   Cache-Control: no-cache
 
-# WEB-NOINDEX-2: getnomadcheck.com is indexable. Keep the pages.dev copies out of search.
+# WEB-NOINDEX-2: nomadwing.app is indexable. Keep the pages.dev copies out of search.
 https://:project.pages.dev/*
   X-Robots-Tag: noindex
 https://:version.:project.pages.dev/*
