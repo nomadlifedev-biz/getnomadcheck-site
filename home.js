@@ -116,3 +116,8 @@ if('IntersectionObserver' in window)[].forEach.call(document.querySelectorAll('.
   skies.forEach(function(s){if(!s.W||s.host.classList.contains('off'))return;s.T+=dt;s.birds.forEach(function(b){b.step(dt)});s.show()});
   requestAnimationFrame(frame)})(0);
 })();
+// WEB-ANDROID-1: on a phone, "Get the app" opens that phone's store; everywhere else it goes to the closing card
+(function(){
+ var a=document.getElementById('get-link'),c=document.documentElement.classList,b=document.querySelector(c.contains('on-android')?'.actions .get-android':c.contains('on-ios')?'.actions .get-ios':'.none');
+ if(a&&b)a.href=b.href;
+})();
