@@ -1,7 +1,7 @@
 // Site JS (WEB-6): tabs + one-time section reveal. Content stays readable without it.
 (function(){
   document.documentElement.classList.add('js');
-  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));if(!tabs.length)return;
   function select(t,focus){
     tabs.forEach(function(x){
       var on=x===t, p=document.getElementById(x.getAttribute('aria-controls'));
@@ -52,7 +52,7 @@
 (function(){ // phones follow the mouse a little (approved 2026-12-19); mouse only, off under reduced motion
  if(!matchMedia('(hover: hover) and (pointer: fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  [].forEach.call(document.querySelectorAll('.panel'),function(p){var c=p.querySelector('.showcase');p.addEventListener('pointermove',function(e){var q=c.getBoundingClientRect(),x=Math.max(-1,Math.min(1,(e.clientX-q.left-q.width/2)/(q.width/2)));c.classList.add('tracking');c.style.setProperty('--ry',(x*9).toFixed(1)+'deg')});p.addEventListener('pointerleave',function(){c.classList.remove('tracking');c.style.removeProperty('--ry')})});
- var h=document.querySelector('.hero'),t=h.querySelector('.stage');h.addEventListener('pointermove',function(e){var q=t.getBoundingClientRect(),x=Math.max(-1,Math.min(1,(e.clientX-q.left-q.width/2)/q.width)),y=Math.max(-1,Math.min(1,(e.clientY-q.top-q.height/2)/q.height));t.classList.add('tracking');t.style.setProperty('--hry',(-12+x*14).toFixed(1)+'deg');t.style.setProperty('--hrx',(5-y*8).toFixed(1)+'deg')});h.addEventListener('pointerleave',function(){t.classList.remove('tracking');t.style.removeProperty('--hry');t.style.removeProperty('--hrx')});
+ var h=document.querySelector('.hero');if(!h)return;var t=h.querySelector('.stage');h.addEventListener('pointermove',function(e){var q=t.getBoundingClientRect(),x=Math.max(-1,Math.min(1,(e.clientX-q.left-q.width/2)/q.width)),y=Math.max(-1,Math.min(1,(e.clientY-q.top-q.height/2)/q.height));t.classList.add('tracking');t.style.setProperty('--hry',(-12+x*14).toFixed(1)+'deg');t.style.setProperty('--hrx',(5-y*8).toFixed(1)+'deg')});h.addEventListener('pointerleave',function(){t.classList.remove('tracking');t.style.removeProperty('--hry');t.style.removeProperty('--hrx')});
 })();
 (function(){var m=document.querySelector('.menubtn'),n=document.getElementById('mainlinks');function s(o){m.setAttribute('aria-expanded',String(o))}m.addEventListener('click',function(){s(m.getAttribute('aria-expanded')!=='true')});n.addEventListener('click',function(e){if(e.target.closest('a'))s(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.getAttribute('aria-expanded')==='true'){s(false);m.focus()}});})();
 if('IntersectionObserver' in window)[].forEach.call(document.querySelectorAll('.hero,#features,.closing'),function(n){new IntersectionObserver(function(e){n.classList.toggle('off',!e[e.length-1].isIntersecting)}).observe(n)}); // motion rests off screen
@@ -116,8 +116,8 @@ if('IntersectionObserver' in window)[].forEach.call(document.querySelectorAll('.
   skies.forEach(function(s){if(!s.W||s.host.classList.contains('off'))return;s.T+=dt;s.birds.forEach(function(b){b.step(dt)});s.show()});
   requestAnimationFrame(frame)})(0);
 })();
-// WEB-ANDROID-1: on a phone, "Get the app" opens that phone's store; everywhere else it goes to the closing card
+// WEB-GET-1: on a phone, download buttons open that phone's store directly; everywhere else they open /get
 (function(){
- var a=document.getElementById('get-link'),c=document.documentElement.classList,b=document.querySelector(c.contains('on-android')?'.actions .get-android':c.contains('on-ios')?'.actions .get-ios':'.none');
- if(a&&b)a.href=b.href;
+ var c=document.documentElement.classList,u=c.contains('on-android')?'https://play.google.com/store/apps/details?id=com.nomadlife.nomadcheck':c.contains('on-ios')?'https://apps.apple.com/app/id6839918139':'';
+ if(u)[].forEach.call(document.querySelectorAll('[data-get]'),function(a){a.href=u});
 })();
