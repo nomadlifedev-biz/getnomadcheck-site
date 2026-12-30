@@ -56,52 +56,33 @@
 })();
 (function(){var m=document.querySelector('.menubtn'),n=document.getElementById('mainlinks');function s(o){m.setAttribute('aria-expanded',String(o))}m.addEventListener('click',function(){s(m.getAttribute('aria-expanded')!=='true')});n.addEventListener('click',function(e){if(e.target.closest('a'))s(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.getAttribute('aria-expanded')==='true'){s(false);m.focus()}});})();
 if('IntersectionObserver' in window)[].forEach.call(document.querySelectorAll('.hero,#features,.closing'),function(n){new IntersectionObserver(function(e){n.classList.toggle('off',!e[e.length-1].isIntersecting)}).observe(n)}); // motion rests off screen
-// WEB-BIRD-1: distant swallows cross the hero and the closing card from left to right.
-// Each wing is a small 3D model (shoulder, wrist, tip lag, fold on the upstroke) projected to SVG paths.
+// WEB-BIRD-2: simple distant birds cross the hero and the closing card from left to right.
+// Each bird is one shape: two crescent wings that meet in a point. Wrist and tip swing on their own time; the tip follows late.
 // They flap a few beats, then glide. Decoration only: aria-hidden, still under reduced motion, resting off screen.
 (function(){
  var skies=[].slice.call(document.querySelectorAll('.sky'));if(!skies.length)return;
  var R=Math.PI/180,sin=Math.sin,cos=Math.cos,NS='http://www.w3.org/2000/svg',still=matchMedia('(prefers-reduced-motion: reduce)').matches,
-  AZ=42*R,EL=-27*R,ca=cos(AZ),sa=sin(AZ),ce=cos(EL),se=sin(EL),TILT=Math.atan2(-sa*se,ca)/R, // viewing angle, and the body slope it causes
-  DOWN=.56,HZ=3.1,U=50,N=11,NEAR='#173F36',FAR='#355E52',INK={far:FAR,tail:NEAR,body:NEAR,near:NEAR},
-  FLOCK=[[0,0,1,1.6],[-92,30,.8,1.25],[-150,-14,.66,.8]], // x px, y px, size, head start in seconds
-  BODY=[[.47,.004],[.42,.022],[.37,.052],[.3,.072],[.2,.082],[.08,.088],[-.06,.08],[-.2,.056],[-.32,.032],[-.4,.018]],
-  TAIL=[[-.26,.045],[-.5,.075],[-.74,.13],[-.98,.2,1],[-.7,.075],[-.56,0,1],[-.7,-.075],[-.98,-.2,1],[-.74,-.13],[-.5,-.075],[-.26,-.045]];
+  DOWN=.56,HZ=3.1,U=52,INK='#173F36',
+  FLOCK=[[0,0,1,1.6],[-92,30,.8,1.25],[-150,-14,.66,.8]]; // x px, y px, size, head start in seconds
  function mix(a,b,t){return a+(b-a)*t}
  function rnd(a,b){return a+Math.random()*(b-a)}
- function smooth(t){t=t<0?0:t>1?1:t;return t*t*(3-2*t)}
  function stroke(p){p-=Math.floor(p);return p<DOWN?cos(Math.PI*p/DOWN):-cos(Math.PI*(p-DOWN)/(1-DOWN))} // 1 top, -1 bottom
  function fold(p){p-=Math.floor(p);return p<DOWN?0:Math.pow(Math.max(0,sin(Math.PI*Math.min(1,(p-DOWN)/(1-DOWN)*1.02))),1.3)}
- function curve(q){ // smooth closed path; a point with [2] is a sharp corner
-  var n=q.length,s='M'+q[0][0].toFixed(1)+' '+q[0][1].toFixed(1);
-  for(var i=0;i<n;i++){var a=q[(i-1+n)%n],b=q[i],c=q[(i+1)%n],d=q[(i+2)%n],k=b[2]?0:1/6,m=c[2]?0:1/6;
-   s+='C'+[b[0]+(c[0]-a[0])*k,b[1]+(c[1]-a[1])*k,c[0]-(d[0]-b[0])*m,c[1]-(d[1]-b[1])*m,c[0],c[1]].map(function(v){return v.toFixed(1)}).join(' ')}
-  return s+'Z'}
  function shape(p,a,bank){ // p: beat position, a: 1 flapping to 0 gliding
-  var cb=cos(bank*R),sb=sin(bank*R),bob=-.035*a*stroke(p-.1);
-  function at(x,y,z,c){var y1=y*cb-z*sb,z1=y*sb+z*cb+bob;return [100+U*(x*ca+y1*sa),75-U*(z1*ce-(y1*ca-x*sa)*se),c||0]}
-  function wing(side){
-   var lead=[],trail=[],x=.13,y=.045,z=.045,ds=1.3/N;
-   for(var i=0;i<=N;i++){
-    var s=i/N,h=smooth((s-.23)/.26),q=p-.085*(.25+h*.85*s),c=stroke(q),f=fold(q)*a,
-     lift=mix(mix(12,-2,h),6+40*c*mix(.86,1.12,h)-f*h*14,a)*R,
-     sweep=(mix(-9,32,h)+9*h*(1-a)+f*mix(-16,38,h)+h*s*8)*R,
-     twist=(-a*(stroke(q+.02)-stroke(q-.02))*44*s*(1.3-.3*s)+4)*R,
-     dx=-sin(sweep),dy=cos(sweep)*cos(lift),dz=cos(sweep)*sin(lift),
-     qx=-cos(sweep),qy=-sin(sweep)*cos(lift),qz=-sin(sweep)*sin(lift),
-     nx=dy*qz-dz*qy,ny=dz*qx-dx*qz,nz=dx*qy-dy*qx,g=nz<0?-1:1,
-     ch=.29*Math.pow(1-Math.pow(s,1.8),.8)*(1-.1*f)*(1+.2*Math.pow(1-Math.min(1,s*3),2)),ct=cos(twist)*ch,st=sin(twist)*ch*g;
-    lead.push(at(x,side*y,z,i===N));
-    if(i<N)trail.unshift(at(x+qx*ct+nx*st,side*(y+qy*ct+ny*st),z+qz*ct+nz*st));
-    x+=dx*ds;y+=dy*ds;z+=dz*ds}
-   return curve(lead.concat(trail))}
-  var A=at(.4,0,0),B=at(-.4,0,0),l=Math.hypot(A[0]-B[0],A[1]-B[1])||1,ux=(A[0]-B[0])/l,uy=(A[1]-B[1])/l,top=[],low=[];
-  BODY.forEach(function(b,i){var o=at(b[0],0,0),r=b[1]*U;top.push([o[0]+uy*r,o[1]-ux*r,i?0:1]);if(i)low.unshift([o[0]-uy*r*1.06,o[1]+ux*r*1.06])});
-  return {far:wing(1),near:wing(-1),body:curve(top.concat(low)),
-   tail:curve(TAIL.map(function(t,i){return at(t[0],t[1]*(i===0||i===10?1:1.25-.25*a),.01,t[2])}))}}
+  var cb=cos(bank*R),sb=sin(bank*R),bob=-.056*a*stroke(p-.1);
+  function P(q){return (100+U*(q[0]*cb-q[1]*sb)).toFixed(1)+' '+(70-U*(q[0]*sb+q[1]*cb+bob)).toFixed(1)}
+  function C(q){return 'C'+q.map(P).join(' ')}
+  function wing(side,len){
+   var f=fold(p-.05)*a,w=mix(20,21+35*stroke(p),a)*R,t=mix(-12,-5+39*stroke(p-.10625)-f*22,a)*R, // wrist and tip angles
+    x=len*.44*cos(w),y=len*.44*sin(w),l=len*.56*(1-.16*f),n=(w+t)/2,nx=-sin(n),ny=cos(n);
+   function m(u,v){return [u*side,v]}
+   return {top:[m(x*.38-sin(w)*.117,y*.38+cos(w)*.117),m(x*1.02+nx*.1495,y*1.02+ny*.1495),m(x+l*cos(t),y+l*sin(t))],
+    low:[m(x*1.12-nx*.035,y*1.12-ny*.035),m(x*.42-nx*.1,y*.42-ny*.1-.1302),[0,-.31]]}}
+  var L=wing(-1,1.06),Q=wing(1,1.007),o=[0,0];
+  return 'M'+P(o)+C(Q.top)+C(Q.low)+C([L.low[1],L.low[0],L.top[2]])+C([L.top[1],L.top[0],o])+'Z'}
  function Bird(i){
-  var s=this.svg=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 200 150');s.setAttribute('class','bird');this.parts={};
-  for(var n in INK){var e=this.parts[n]=document.createElementNS(NS,'path');e.setAttribute('fill',INK[n]);e.setAttribute('stroke',INK[n]);e.setAttribute('stroke-width','1.1');e.setAttribute('stroke-linejoin','round');s.appendChild(e)}
+  var s=this.svg=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 200 150');s.setAttribute('class','bird');
+  var e=this.path=document.createElementNS(NS,'path');e.setAttribute('fill',INK);e.setAttribute('stroke',INK);e.setAttribute('stroke-width','1.1');e.setAttribute('stroke-linejoin','round');s.appendChild(e);
   this.i=i;this.p=rnd(0,1);this.a=still?0:1;this.beats=Math.round(rnd(3,6));this.rest=0;this.rate=rnd(.94,1.07);this.y=this.vy=0;this.t=rnd(0,20)}
  Bird.prototype.step=function(dt){
   var was=this.p,on=this.beats>0;this.t+=dt;
@@ -110,7 +91,7 @@ if('IntersectionObserver' in window)[].forEach.call(document.querySelectorAll('.
   if(on){if(Math.floor(this.p-.2)>Math.floor(was-.2)&&--this.beats<=0)this.rest=rnd(.7,1.5)}
   else if((this.rest-=dt)<=0){this.beats=Math.round(rnd(3,6));this.p=Math.floor(this.p)+.9}
   this.vy+=((on?-.2:.2)-this.y*.55-this.vy)*(1-Math.exp(-dt*2.2));this.y+=this.vy*dt}; // climbs while flapping, sinks while gliding
- Bird.prototype.draw=function(){var o=shape(this.p,this.a,6*sin(this.t*.7+this.i*1.7)*(1-.5*this.a));for(var n in o)this.parts[n].setAttribute('d',o[n])};
+ Bird.prototype.draw=function(){this.path.setAttribute('d',shape(this.p,this.a,3*sin(this.t*.7+this.i*1.7)*(1-.5*this.a)))};
  function Sky(el){
   var me=this;this.el=el;this.close=el.classList.contains('sky-close');this.host=el.closest('.hero,.closing');this.T=0;
   this.birds=FLOCK.slice(0,this.close?1:3).map(function(o,i){var b=new Bird(i);el.appendChild(b.svg);return b});
@@ -127,7 +108,7 @@ if('IntersectionObserver' in window)[].forEach.call(document.querySelectorAll('.
    var o=FLOCK[i],u=still?(k?.62:.48):((m.T+o[3])%m.time)/m.time,z=m.base*o[2],
     x=mix(w[0],w[2],u)*m.W/100+o[0]*(k?.55:1),y=mix(w[1],w[3],u)*m.H/100+o[1]*(k?.2:1)+z*(b.y*(k?.35:.62)+.12);
    b.draw();b.svg.style.width=(z*1.62).toFixed(1)+'px';
-   b.svg.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-50%,-50%) rotate('+(b.vy*(k?22:36)-12-TILT).toFixed(2)+'deg) scale('+mix(w[4],w[5],u).toFixed(3)+')'})};
+   b.svg.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-50%,-50%) rotate('+(b.vy*(k?22:36)-12).toFixed(2)+'deg) scale('+mix(w[4],w[5],u).toFixed(3)+')'})};
  skies=skies.map(function(el){return new Sky(el)});if(still)return;
  var last=0;
  (function frame(now){

@@ -286,7 +286,7 @@ html:not(.js) .tour-bar{display:none}html:not(.js) .panels{gap:20px}html:not(.js
  .stage.tracking .rig,.showcase.tracking .phone,.off .rig,.off .phone,.off .float,.off .swallow{animation-play-state:paused!important}
 }
 @media(max-width:860px){.float{--bob:-5px}.float-a{top:2%}}
-/* WEB-BIRD-1: three distant swallows cross the hero from left to right, behind the text and the phone; one crosses
+/* WEB-BIRD-2: three distant birds cross the hero from left to right, behind the text and the phone; one crosses
    the closing card. home.js draws and moves them (.bird) */
 .sky{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .bird{position:absolute;left:0;top:0;height:auto;overflow:visible}
