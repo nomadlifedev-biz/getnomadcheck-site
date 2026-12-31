@@ -311,3 +311,6 @@ html:not(.js) .tour-bar{display:none}html:not(.js) .panels{gap:20px}html:not(.js
 :is(.on-ios,.on-android) .store{background:none;border:0;padding:0;width:auto}:is(.on-ios,.on-android) .badge{margin:8px 0 0}
 :is(.on-ios,.on-android) .getpage{align-items:start}
 .other{margin-top:18px;font-size:16px}
+/* WEB-COPY-1: keep the closing text on the plain green part, clear of the picture and the birds */
+@media(min-width:861px){.closing .cl-copy{width:min(44%,440px);flex:none}}
+@media(min-width:861px) and (max-width:1279px){.closing .cl-copy{width:37%}.cl-art{width:58%}}
