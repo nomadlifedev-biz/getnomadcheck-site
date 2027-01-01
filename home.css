@@ -312,5 +312,27 @@ html:not(.js) .tour-bar{display:none}html:not(.js) .panels{gap:20px}html:not(.js
 :is(.on-ios,.on-android) .getpage{align-items:start}
 .other{margin-top:18px;font-size:16px}
 /* WEB-COPY-1: keep the closing text on the plain green part, clear of the picture and the birds */
-@media(min-width:861px){.closing .cl-copy{width:min(44%,440px);flex:none}}
-@media(min-width:861px) and (max-width:1279px){.closing .cl-copy{width:37%}.cl-art{width:58%}}
+@media(min-width:861px){.closing .cl-copy{width:37%;flex:none}.cl-art{width:58%}} /* WEB-HERO-1: one rule for all widths, the badges need the room */
+
+/* WEB-HERO-1: free kicker, store badges, example card, Plan badges, sources intro. Tabs no longer rotate. */
+.kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;font:700 13px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--forest)}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--terra)}
+.sbadges{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.sbadge{display:block;border-radius:8px;line-height:0}.sbadge img{display:block;width:auto;height:48px}
+.sbadge:focus-visible{outline:3px solid #256c59;outline-offset:4px}
+.on-android .sbadges .sb-android{order:-1}
+.hero .actions{margin-top:26px}
+.hero .more{margin-top:8px;gap:10px;min-height:44px}.hero .more svg{width:20px;height:20px;fill:var(--forest);flex:none}
+.excard{align-items:flex-start;padding:14px 18px 14px 14px;border-radius:18px;white-space:normal;min-width:248px}
+.excard .ex{display:block;font:700 11px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--terra);margin-bottom:6px}
+.excard .row{display:flex;justify-content:space-between;gap:18px;font-size:13px;line-height:1.5;color:var(--ink-2)}.excard .row time{color:var(--ink);font-weight:600;white-space:nowrap}
+.excard>div>small:not(.ex){margin-top:8px;padding-top:8px;border-top:1px solid var(--line-soft)}
+.excard strong{font-size:18px}
+
+.sbadges.in-close{margin-top:22px}.sbadges.in-close .sbadge{border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.trust .intro{margin-top:10px;font-size:18px;line-height:1.5;color:var(--ink-2);max-width:44ch}
+.tour-bar{justify-content:center}.control{display:none}
+@media(max-width:860px){.stage{height:min(640px,166vw)}.stage .phone{top:40%}.stage .float-a{top:auto;bottom:-10px;left:0;right:0;margin:0 auto;--z:0px;width:min(calc(100% - 12px),360px);padding:12px 16px 12px 12px}.excard{min-width:0}.excard>div{flex:1;min-width:0}.excard .row{font-size:14px}.stage figcaption{bottom:auto;top:2px}.hero .more{margin-top:4px}}
+@media(min-width:861px){.hero h1{font-size:clamp(42px,4.1vw,58px)}.float-a{left:-15%;top:67%}}
+@media(max-width:360px){.stage{height:min(680px,196vw)}.stage .phone{top:37%}.stage .float-a{padding:12px 14px}.excard .chip{display:none}.excard .row{font-size:13px}.excard .row time{font-size:13px}.kicker{font-size:12px}}
+footer .marks{margin-top:4px}
